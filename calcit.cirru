@@ -187,7 +187,7 @@
                   :base $ struct-with schema/store $ :tab tab
                   :store $ struct-with schema/store $ :tab tab
               (:none) &unit
-            when config/dev? $ load-console-formatter!
+            when config/dev? $ calcit.js/load-console-formatter!
             add-watch! *reel :changes on-change!
             when config/dev? $ listen-devtools! |k on-control!
             println "|Running mode:" $ if config/dev? |dev |release
