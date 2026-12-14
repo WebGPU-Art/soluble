@@ -224,8 +224,8 @@
                 add-watch! *reel :changes on-change!
                 render-app!
                 runtime/reload! $ to-string $ current-tab
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                show-hud! |ok~ |Ok
+              show-hud-js! |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -247,9 +247,25 @@
           :examples $ []
           :schema $ quote $ Fn String (-> String)
         'report-error! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn report-error! (message) (eprintln message) (hud! |error message) (render-app!) &unit
+          :code $ quote $ defn report-error! (message) (eprintln message) (show-hud! |error message) (render-app!) &unit
           :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :io :js-ffi :state)
+        'show-hud! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn show-hud! (kind message)
+            let
+                f $ js-cast hud! $ Fn String String (-> Unit)
+              f kind message
+            , &unit
+          :examples $ []
+          :schema $ quote $ Fn String String (-> Unit) (:features :io :js-ffi)
+        'show-hud-js! $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn show-hud-js! (kind payload)
+            let
+                f $ js-cast hud! $ Fn String JsObject (-> Unit)
+              f kind payload
+            , &unit
+          :examples $ []
+          :schema $ quote $ Fn String JsObject (-> Unit) (:features :io :js-ffi)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require
