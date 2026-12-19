@@ -54,7 +54,7 @@
                                     {}
                                       :class-name $ str-spaced style-tab css/font-fancy!
                                       :on-click $ fn (e d!)
-                                        hint-fn $ Fn respo.schema/RespoEvent
+                                        fn-type $ Fn respo.schema/RespoEvent
                                           Fn schema/Op $ -> Unit
                                           -> Unit
                                         d! $ schema/Op :tab t
@@ -159,16 +159,17 @@
         'dispatch! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch! (op) (dispatch-resolved! op)
           :examples $ []
-          :schema $ quote $ Fn schema/Op (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
         'dispatch-resolved! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dispatch-resolved! (op)
             reset! *reel $ match op
               (reel.typed/Control control) (typed/apply-control updater @*reel control)
               (app.schema/Op action)
                 typed/record-op updater @*reel action (shared/random-uuid) (shared/now-ms)
+            render-app!
             , &unit
           :examples $ []
-          :schema $ quote $ Fn schema/ResolvedOp (-> Unit) (:features :state)
+          :schema $ quote $ Fn schema/ResolvedOp (-> Unit) (:features :io :state)
         'get-tab-from-url $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn get-tab-from-url ()
             let
@@ -188,7 +189,6 @@
                   :store $ struct-with schema/store $ :tab tab
               (:none) &unit
             when config/dev? $ calcit.js/load-console-formatter!
-            add-watch! *reel :changes on-change!
             when config/dev? $ listen-devtools! |k on-control!
             println "|Running mode:" $ if config/dev? |dev |release
             runtime/initialize!
@@ -215,13 +215,12 @@
         'on-control! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn on-control! (control) (dispatch-resolved! control) &unit
           :examples $ []
-          :schema $ quote $ Fn typed/Control (-> Unit) (:features :state)
+          :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (remove-watch! *reel :changes) (clear-cache!)
+              do (clear-cache!)
                 reset! *reel $ typed/refresh updater @*reel schema/store
-                add-watch! *reel :changes on-change!
                 render-app!
                 runtime/reload! $ to-string $ current-tab
                 show-hud! |ok~ |Ok
