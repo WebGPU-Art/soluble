@@ -3,14 +3,13 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |respo.calcit/ |respo-ui.calcit/ |reel.calcit/ |js-ffi/
       :type-slots $ {} $ :dispatch-op 'app.schema/Op
   :files $ {}
     'app.comp.container $ %{} 'FileEntry
       :defs $ {}
-        'comp-container $ %{} 'CodeEntry (:doc |)
+        'comp-container $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-container (reel on-control!)
             let
                 store $ :store reel
@@ -20,12 +19,11 @@
                 if dev?
                   Some $ comp-typed-reel ({}) reel ({}) on-control!
                   , None
-          :examples $ []
           :schema $ quote $ Fn (typed/State schema/Op schema/Store)
             Fn typed/Control $ -> Unit
             -> respo.schema/Component
             :features :state
-        'comp-nav $ %{} 'CodeEntry (:doc |)
+        'comp-nav $ %{} 'CodeEntry
           :code $ quote $ defcomp comp-nav (store)
             let
                 tab $ :tab store
@@ -63,37 +61,32 @@
                                         {}
                                     <> name
                   , None
-          :examples $ []
           :schema $ quote $ Fn schema/Store (-> respo.schema/Component)
-        'style-group-header $ %{} 'CodeEntry (:doc |)
+        'style-group-header $ %{} 'CodeEntry
           :code $ quote $ defstyle style-group-header
             {} $ |& $ {} (:font-size 10)
               :color $ hsl 0 0 100 0.45
               :padding "|2px 8px 4px"
               :text-transform :uppercase
               :letter-spacing 1
-          :examples $ []
           :schema $ quote String
-        'style-nav $ %{} 'CodeEntry (:doc |)
+        'style-nav $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav
             {} $ |& $ {} (:display :flex) (:flex-direction :row) (:gap 4) (:padding 8) (:align-items :flex-start)
               :background-color $ hsl 0 0 0 0.5
               :border-radius |4px
-          :examples $ []
           :schema $ quote String
-        'style-nav-col $ %{} 'CodeEntry (:doc |)
+        'style-nav-col $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav-col
             {} $ |& $ {} (:display :flex) (:flex-direction :column) (:min-width 120)
-          :examples $ []
           :schema $ quote String
-        'style-nav-wrapper $ %{} 'CodeEntry (:doc |)
+        'style-nav-wrapper $ %{} 'CodeEntry
           :code $ quote $ defstyle style-nav-wrapper
             {}
               |& $ {} (:position :absolute) (:top 0) (:left 0) (:opacity 0) (:transition-duration |300ms) (:transition-property |opacity) (:z-index 10)
               |&:hover $ {} $ :opacity 1
-          :examples $ []
           :schema $ quote String
-        'style-tab $ %{} 'CodeEntry (:doc |)
+        'style-tab $ %{} 'CodeEntry
           :code $ quote $ defstyle style-tab
             {}
               |& $ {} (:line-height |1.4) (:margin-top 2) (:padding "|0 8px") (:width :fit-content)
@@ -105,62 +98,52 @@
               |&:hover $ {}
                 :background-color $ hsl 0 0 0 0.5
                 :color :white
-          :examples $ []
           :schema $ quote String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.comp.container
-          :require (respo-ui.css :as css)
-            respo.css :refer $ defstyle
-            respo.util.format :refer $ hsl
-            respo.core :refer $ defcomp defeffect <> div button textarea span input list->
-            respo.comp.space :refer $ =<
-            reel.comp.reel :refer $ comp-typed-reel
-            reel.typed :as typed
-            app.config :refer $ dev? hide-tabs?
-            app.schema :as schema
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.comp.container $ :require (respo-ui.css :as css)
+          respo.css :refer $ defstyle
+          respo.util.format :refer $ hsl
+          respo.core :refer $ defcomp defeffect <> div button textarea span input list->
+          respo.comp.space :refer $ =<
+          reel.comp.reel :refer $ comp-typed-reel
+          reel.typed :as typed
+          app.config :refer $ dev? hide-tabs?
+          app.schema :as schema
     'app.config $ %{} 'FileEntry
       :defs $ {}
-        'default-tab $ %{} 'CodeEntry (:doc |)
+        'default-tab $ %{} 'CodeEntry
           :code $ quote $ def default-tab
             to-tag $ .unwrap-or (get-env |tab) |inversion-circles
-          :examples $ []
           :schema $ quote Tag
-        'dev? $ %{} 'CodeEntry (:doc |)
+        'dev? $ %{} 'CodeEntry
           :code $ quote $ def dev?
             = |dev $ .unwrap-or (get-env |mode) |release
-          :examples $ []
           :schema $ quote Bool
-        'hide-tabs? $ %{} 'CodeEntry (:doc |)
+        'hide-tabs? $ %{} 'CodeEntry
           :code $ quote $ def hide-tabs?
             = |true $ .unwrap-or (get-env |hide-tabs) |false
-          :examples $ []
           :schema $ quote Bool
-        'interval $ %{} 'CodeEntry (:doc |)
+        'interval $ %{} 'CodeEntry
           :code $ quote $ def interval 40
-          :examples $ []
           :schema $ quote Number
-        'resource-base-url $ %{} 'CodeEntry (:doc |)
+        'resource-base-url $ %{} 'CodeEntry
           :code $ quote $ def resource-base-url (get-env |resource-base-url)
-          :examples $ []
           :schema $ quote $ Option String
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.config
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.config
     'app.main $ %{} 'FileEntry
       :defs $ {}
-        '*reel $ %{} 'CodeEntry (:doc |)
+        '*reel $ %{} 'CodeEntry
           :code $ quote $ defref *reel (typed/new-reel schema/store)
-          :examples $ []
           :schema $ quote $ Ref (typed/State schema/Op schema/Store)
-        'current-tab $ %{} 'CodeEntry (:doc |)
+        'current-tab $ %{} 'CodeEntry
           :code $ quote $ defn current-tab ()
             :tab $ :store @*reel
-          :examples $ []
           :schema $ quote $ Fn (-> Tag) (:features :state)
-        'dispatch! $ %{} 'CodeEntry (:doc |)
+        'dispatch! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch! (op) (dispatch-resolved! op)
-          :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :state)
-        'dispatch-resolved! $ %{} 'CodeEntry (:doc |)
+        'dispatch-resolved! $ %{} 'CodeEntry
           :code $ quote $ defn dispatch-resolved! (op)
             reset! *reel $ match op
               (reel.typed/Control control) (typed/apply-control updater @*reel control)
@@ -168,19 +151,17 @@
                 typed/record-op updater @*reel action (shared/random-uuid) (shared/now-ms)
             render-app!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn schema/ResolvedOp (-> Unit) (:features :io :state)
-        'get-tab-from-url $ %{} 'CodeEntry (:doc |)
+        'get-tab-from-url $ %{} 'CodeEntry
           :code $ quote $ defn get-tab-from-url ()
             let
                 raw $ runtime/url-tab
               .map
                 schema/find-tab $ to-tag raw
                 fn (tab) (:id tab)
-          :examples $ []
           :schema $ quote $ Fn
             -> $ Option Tag
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             match (get-tab-from-url)
               (:some tab)
@@ -197,9 +178,8 @@
                 fn () $ render-app!
                 fn (msg) (report-error! msg)
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'on-change! $ %{} 'CodeEntry (:doc |)
+        'on-change! $ %{} 'CodeEntry
           :code $ quote $ defn on-change! (reel previous) (render-app!)
             when
               not=
@@ -210,13 +190,11 @@
                 browser/history-replace-state! $ str |?tab= tab
                 runtime/select-tab! tab
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (typed/State schema/Op schema/Store) (typed/State schema/Op schema/Store) (-> Unit) (:features :io :state)
-        'on-control! $ %{} 'CodeEntry (:doc |)
+        'on-control! $ %{} 'CodeEntry
           :code $ quote $ defn on-control! (control) (dispatch-resolved! control) &unit
-          :examples $ []
           :schema $ quote $ Fn typed/Control (-> Unit) (:features :io :state)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (clear-cache!)
@@ -226,64 +204,57 @@
                 show-hud! |ok~ |Ok
               show-hud-js! |error build-errors
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
-        'render-app! $ %{} 'CodeEntry (:doc |)
+        'render-app! $ %{} 'CodeEntry
           :code $ quote $ defn render-app! ()
             render-with!
               .unwrap $ dom/query-selector |.app
               fn () $ comp-container @*reel $ fn (op) (on-control! op)
               , dispatch!
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
-        'replace-url $ %{} 'CodeEntry (:doc |)
+        'replace-url $ %{} 'CodeEntry
           :code $ quote $ defn replace-url (url)
             if (.some? config/resource-base-url)
               str (.unwrap config/resource-base-url) |/ $ .unwrap-or
                 last $ split url |/
                 , |
               , url
-          :examples $ []
           :schema $ quote $ Fn String (-> String)
-        'report-error! $ %{} 'CodeEntry (:doc |)
+        'report-error! $ %{} 'CodeEntry
           :code $ quote $ defn report-error! (message) (eprintln message) (show-hud! |error message) (render-app!) &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :io :js-ffi :state)
-        'show-hud! $ %{} 'CodeEntry (:doc |)
+        'show-hud! $ %{} 'CodeEntry
           :code $ quote $ defn show-hud! (kind message)
             let
                 f $ js-cast hud! $ Fn String String (-> Unit)
               f kind message
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String String (-> Unit) (:features :io :js-ffi)
-        'show-hud-js! $ %{} 'CodeEntry (:doc |)
+        'show-hud-js! $ %{} 'CodeEntry
           :code $ quote $ defn show-hud-js! (kind payload)
             let
                 f $ js-cast hud! $ Fn String JsObject (-> Unit)
               f kind payload
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String JsObject (-> Unit) (:features :io :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require
-            respo.core :refer $ render-with! clear-cache!
-            respo.ffi.browser :as dom
-            app.comp.container :refer $ comp-container
-            app.updater :refer $ updater
-            app.schema :as schema
-            reel.typed :as typed
-            reel.util :refer $ listen-devtools!
-            js-ffi.browser :as browser
-            js-ffi.shared :as shared
-            app.runtime :as runtime
-            app.config :as config
-            |./calcit.build-errors :default build-errors
-            |bottom-tip :default hud!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require
+          respo.core :refer $ render-with! clear-cache!
+          respo.ffi.browser :as dom
+          app.comp.container :refer $ comp-container
+          app.updater :refer $ updater
+          app.schema :as schema
+          reel.typed :as typed
+          reel.util :refer $ listen-devtools!
+          js-ffi.browser :as browser
+          js-ffi.shared :as shared
+          app.runtime :as runtime
+          app.config :as config
+          |./calcit.build-errors :default build-errors
+          |bottom-tip :default hud!
     'app.runtime $ %{} 'FileEntry
       :defs $ {}
-        'RuntimeAPI $ %{} 'CodeEntry (:doc |)
+        'RuntimeAPI $ %{} 'CodeEntry
           :code $ quote $ deftrait RuntimeAPI
             .initialize! $ Fn app.runtime/RuntimeAPI String Number
               Fn String $ -> String
@@ -293,70 +264,59 @@
             .select-tab! $ Fn app.runtime/RuntimeAPI String $ -> Unit
             .reload! $ Fn app.runtime/RuntimeAPI String $ -> Unit
             .get-url-tab $ Fn app.runtime/RuntimeAPI $ -> String
-          :examples $ []
           :ffi $ {} (:backend :js) (:kind :external-object) (:target :browser)
             :names $ {} (:get-url-tab |getUrlTab) (:initialize! |initialize) (:reload! |reload) (:select-tab! |selectTab)
           :schema $ quote Trait
-        'api $ %{} 'CodeEntry (:doc |)
+        'api $ %{} 'CodeEntry
           :code $ quote $ defn api () (js-cast runtime 'RuntimeAPI)
-          :examples $ []
           :schema $ quote $ Fn (-> RuntimeAPI) (:features :js-ffi)
-        'initialize! $ %{} 'CodeEntry (:doc |)
+        'initialize! $ %{} 'CodeEntry
           :code $ quote $ defn initialize! (tab interval transform-url ready! failed!)
             let
                 host $ api
               host .initialize! tab interval transform-url ready! failed!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String Number
             Fn String $ -> String
             Fn $ -> Unit
             Fn String $ -> Unit
             -> Unit
             :features :js-ffi
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! (tab)
             let
                 host $ api
               host .reload! tab
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :js-ffi)
-        'select-tab! $ %{} 'CodeEntry (:doc |)
+        'select-tab! $ %{} 'CodeEntry
           :code $ quote $ defn select-tab! (tab)
             let
                 host $ api
               host .select-tab! tab
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :js-ffi)
-        'url-tab $ %{} 'CodeEntry (:doc |)
+        'url-tab $ %{} 'CodeEntry
           :code $ quote $ defn url-tab ()
             let
                 host $ api
               host .get-url-tab
-          :examples $ []
           :schema $ quote $ Fn (-> String) (:features :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.runtime
-          :require $ |../src/calcit-runtime.mts :default runtime
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.runtime $ :require (|../src/calcit-runtime.mts :default runtime)
     'app.schema $ %{} 'FileEntry
       :defs $ {}
-        'Op $ %{} 'CodeEntry (:doc |)
+        'Op $ %{} 'CodeEntry
           :code $ quote $ defenum Op (:tab Tag)
-          :examples $ []
           :schema $ quote EnumDef
-        'ResolvedOp $ %{} 'CodeEntry (:doc |)
+        'ResolvedOp $ %{} 'CodeEntry
           :code $ quote $ defunion ResolvedOp Op reel.typed/Control
-          :examples $ []
           :schema $ quote UnionDef
-        'Store $ %{} 'CodeEntry (:doc |)
+        'Store $ %{} 'CodeEntry
           :code $ quote $ defstruct Store (:tab Tag)
-          :examples $ []
           :schema $ quote StructDef
-        'Tab $ %{} 'CodeEntry (:doc |)
+        'Tab $ %{} 'CodeEntry
           :code $ quote $ defstruct Tab (:id Tag) (:name String) (:theme Tag)
-          :examples $ []
           :schema $ quote StructDef
           :tests $ [] $ %{} 'TestEntry (:name |lookup-preserves-names-and-themes)
             :code $ quote $ let
@@ -365,10 +325,9 @@
               assert= :dark $ :theme tab
               assert= :inversion-circles $ :id tab
             :tags $ #{} :unit
-        'TabGroup $ %{} 'CodeEntry (:doc |)
+        'TabGroup $ %{} 'CodeEntry
           :code $ quote $ defstruct TabGroup (:name String)
             :tabs $ List app.schema/Tab
-          :examples $ []
           :schema $ quote StructDef
           :tests $ [] $ %{} 'TestEntry (:name |all-navigation-tabs-have-unique-identities)
             :code $ quote $ do
@@ -380,18 +339,16 @@
               assert= true $ .some? $ find-tab :gravity-spheres
               assert= true $ .none? $ find-tab :not-an-app
             :tags $ #{} :unit
-        'find-tab $ %{} 'CodeEntry (:doc |)
+        'find-tab $ %{} 'CodeEntry
           :code $ quote $ defn find-tab (id)
             find tabs $ fn (tab)
               = id $ :id tab
-          :examples $ []
           :schema $ quote $ Fn Tag
             -> $ Option Tab
-        'store $ %{} 'CodeEntry (:doc |)
+        'store $ %{} 'CodeEntry
           :code $ quote $ def store (Store :tab default-tab)
-          :examples $ []
           :schema $ quote Store
-        'tab-groups $ %{} 'CodeEntry (:doc |)
+        'tab-groups $ %{} 'CodeEntry
           :code $ quote $ def tab-groups
             []
               TabGroup :name |Fractals :tabs $ [] (Tab :id :cubic-fire :name "|Cubic Fire" :theme :dark) (Tab :id :quaternion-fractal :name "|Quaternion Fractal" :theme :dark) (Tab :id :complex-fractal :name "|Complex Fractal" :theme :dark) (Tab :id :newton-fractal :name "|Newton Fractal" :theme :dark) (Tab :id :newton-cosh-fractal :name "|Newton Cosh Fractal" :theme :dark) (Tab :id :space-fractal :name "|Space Fractal" :theme :dark) (Tab :id :sphere-fractal :name "|Sphere Fractal" :theme :dark) (Tab :id :slow-fractal :name "|Slow Fractal" :theme :dark) (Tab :id :apollonian-twist :name "|Apollonian Twist" :theme :dark) (Tab :id :apollonian-mobius :name "|Apollonian Mobius" :theme :dark) (Tab :id :apollonian-helix :name "|Apollonian Helix" :theme :dark) (Tab :id :apollonian-mobius-helix :name "|Apollonian Mobius Helix" :theme :dark)
@@ -399,29 +356,26 @@
               TabGroup :name |Mirrors :tabs $ [] (Tab :id :surround-mirror :name "|Surround Mirror" :theme :dark) (Tab :id :kaleidoscope-mirror :name "|Kaleidoscope Mirror" :theme :dark) (Tab :id :parallel-mirror :name "|Parallel Mirror" :theme :dark) (Tab :id :sphere-mirror :name "|Sphere Mirror" :theme :dark) (Tab :id :packing-sphere-mirror :name "|Packing Sphere Mirror" :theme :dark) (Tab :id :orbit-spheres-mirror :name "|Orbit Spheres Mirror" :theme :dark) (Tab :id :gravity-spheres :name "|Gravity Spheres" :theme :dark) (Tab :id :pulse-spheres :name "|Pulse Spheres" :theme :dark) (Tab :id :gravity-cubes :name "|Gravity Cubes" :theme :dark) (Tab :id :gravity-octahedron :name "|Gravity Octahedron" :theme :dark) (Tab :id :hollow-mirror :name "|Hollow Mirror" :theme :dark) (Tab :id :box-mirror :name "|Box Mirror" :theme :dark) (Tab :id :pyramid-mirror :name "|Pyramid Mirror" :theme :dark)
               TabGroup :name |Polyhedra :tabs $ [] (Tab :id :tetrahedron-mirror :name "|Tetrahedron Mirror" :theme :dark) (Tab :id :tetrahedron-parabola-mirror :name "|Tetrahedron Parabola" :theme :dark) (Tab :id :tetrahedron-arc-mirror :name "|Tetrahedron Arc" :theme :dark) (Tab :id :cube-parabola-mirror :name "|Cube Parabola" :theme :dark) (Tab :id :octahedron-mirror :name "|Octahedron Mirror" :theme :dark) (Tab :id :octahedron-parabola-mirror :name "|Octahedron Parabola" :theme :dark) (Tab :id :truncated-octahedron-mirror :name "|Truncated Octahedron" :theme :dark) (Tab :id :cuboctahedron-mirror :name "|Cuboctahedron Mirror" :theme :dark) (Tab :id :prism-mirror :name "|Prism Mirror" :theme :dark) (Tab :id :hex-prism-mirror :name "|Hex Prism Mirror" :theme :dark) (Tab :id :icosahedron-mirror :name "|Icosahedron Mirror" :theme :dark) (Tab :id :wedge-mirror :name "|Wedge Mirror" :theme :dark) (Tab :id :rhombohedron-mirror :name "|Rhombohedron Mirror" :theme :dark) (Tab :id :rhombic-mirror :name "|Rhombic Mirror" :theme :dark) (Tab :id :rhombic-dodecahedron-diagonals-mirror :name "|Rhombic Dodecahedron Diagonals" :theme :dark) (Tab :id :rhombic-dodecahedron-parabola-mirror :name "|Rhombic Dodecahedron Parabola" :theme :dark) (Tab :id :rhombic-dodecahedron-rotating-mirror :name "|Rhombic Dodecahedron Rotating" :theme :dark) (Tab :id :rt-mirror :name "|Rhombic Triacontahedron" :theme :dark) (Tab :id :deltoidal-icositetrahedron-mirror :name "|Deltoidal Icositetrahedron" :theme :dark) (Tab :id :dodecahedron-mirror :name "|Dodecahedron Mirror" :theme :dark) (Tab :id :crystal-refraction :name "|Crystal Refraction" :theme :dark)
               TabGroup :name |Pair :tabs $ [] (Tab :id :twin-pulse :name "|Twin Pulse" :theme :dark) (Tab :id :twin-cubes :name "|Twin Cubes" :theme :dark) (Tab :id :tetra-octa :name |Tetra-Octa :theme :dark)
-          :examples $ []
           :schema $ quote $ List TabGroup
-        'tabs $ %{} 'CodeEntry (:doc |)
+        'tabs $ %{} 'CodeEntry
           :code $ quote $ def tabs
             .flat-map tab-groups $ fn (group) (:tabs group)
-          :examples $ []
           :schema $ quote $ List Tab
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.schema
-          :require $ app.config :refer $ default-tab
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.schema $ :require
+          app.config :refer $ default-tab
     'app.updater $ %{} 'FileEntry
       :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+        %{} 'CodeEntry
           :code $ quote $ defn updater (store op op-id op-time)
             match op $
               :tab tab
               struct-with store $ :tab tab
-          :examples $ []
           :schema $ quote $ Fn app.schema/Store app.schema/Op String Number (-> app.schema/Store)
           :tests $ [] $ %{} 'TestEntry (:name |tab-update-selects-renderer)
             :code $ quote $ let
                 selected $ updater app.schema/store (app.schema/Op :tab :rings) |tab 1
               assert= :rings $ :tab selected
             :tags $ #{} :unit
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.updater
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.updater
